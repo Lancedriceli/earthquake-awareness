@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earthquake Awareness | Seismic Observatory & Preparedness Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #203A5B;
+    --navy-deep: #203F70;
+    --blue-mid: #254D83;
+    --blue-bright: #315F9B;
+    --teal: #4E8F91;
+    --amber: #E9B968;
+    --amber-light: #FFE0A0;
+    --paper: #F4F7FB;
+    --ink: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --border-crisp: #CBD5E1;
+    --border-subtle: #DCE4EE;
+    --cyan-soft: rgba(49, 95, 155, 0.08);
+    --amber-soft: rgba(233, 185, 104, 0.16);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0px !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.68;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(49, 95, 155, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(49, 95, 155, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.22;
+    color: var(--navy);
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 1000;
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    width: 276px;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    color: #FFFFFF;
+    background: linear-gradient(165deg, #315F9B, #254D83 55%, #203F70);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 6px 6px 0px rgba(32, 58, 91, 0.18);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 6px 16px;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 224, 160, 0.45);
+    color: #FFE2A8;
+}
+
+.brand-text strong {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+}
+
+.brand-text strong span {
+    color: #FFE0A0;
+}
+
+.brand-text small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    color: #DCE9F8;
+    font-size: 10.5px;
+    margin-top: 2px;
+}
+
+.telemetry-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 4px 16px;
+    padding: 8px 11px;
+    background: rgba(20, 42, 74, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: #DCE9F8;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background: #4ADE80;
+    box-shadow: 0 0 8px #4ADE80;
+    display: inline-block;
+    margin-right: 6px;
+    animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.sidebar-divider {
+    height: 1px;
+    margin: 0 6px 16px;
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.nav-label {
+    padding: 0 10px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #BFD2EA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar nav button {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #F5F8FE;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.16s ease;
+}
+
+.sidebar nav button:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar nav button.active {
+    background: #F7FAFF;
+    border-color: #FFFFFF;
+    border-left: 4px solid var(--amber);
+    color: #203F70;
+    font-weight: 700;
+}
+
+.sidebar nav button.active .nav-icon {
+    color: #254D83;
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: #DCE9F8;
+}
+
+.nav-text {
+    flex: 1;
+    white-space: nowrap;
+}
+
+.nav-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #BFD2EA;
+}
+
+.sidebar nav button.active .nav-code {
+    color: #254D83;
+    font-weight: 700;
+}
+
+.sidebar-spacer {
+    flex: 1;
+    min-height: 18px;
+}
+
+.tremor-toggle-btn {
+    margin: 12px 4px 0;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(20, 42, 74, 0.45);
+    color: #F5F8FE;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.18s ease;
+}
+
+.tremor-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255, 224, 160, 0.35);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.sidebar-note-icon {
+    color: #FFE0A0;
+    flex-shrink: 0;
+}
+
+.sidebar-note p {
+    color: #DCE9F8;
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+
+.sidebar-note strong {
+    color: #FFFFFF;
+}
+
+.menu-toggle {
+    position: fixed;
+    z-index: 1100;
+    top: 22px;
+    left: 306px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--navy);
+    background: #FFFFFF;
+    color: var(--navy);
+    box-shadow: 3px 3px 0px rgba(32, 58, 91, 0.15);
+    transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
+
+.menu-toggle:hover {
+    background: var(--navy);
+    color: #FFFFFF;
+}
+
+body.sidebar-collapsed .sidebar {
+    transform: translateX(calc(-100% - 28px));
+}
+
+body.sidebar-collapsed .menu-toggle {
+    left: 20px;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+.quake-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.quake-overlay svg {
+    width: 100%;
+    height: 100%;
+}
+
+.crack {
+    fill: none;
+    stroke: rgba(37, 77, 131, 0.45);
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+}
+
+.quake-overlay.active {
+    opacity: 1;
+}
+
+.quake-overlay.active .crack {
+    animation: crackAppear 0.75s ease-out forwards;
+}
+
+@keyframes crackAppear {
+    0% { stroke-dashoffset: 1200; opacity: 0; }
+    25% { opacity: 0.85; }
+    75% { opacity: 0.6; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes sidebarQuake {
+    0%, 100% { transform: translateX(0); }
+    18% { transform: translateX(-2.5px); }
+    36% { transform: translateX(2.5px); }
+    54% { transform: translateX(-1.5px); }
+    72% { transform: translateX(1.5px); }
+}
+
+.sidebar.quaking {
+    animation: sidebarQuake 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quake-overlay,
+    .quake-overlay.active .crack,
+    .sidebar.quaking,
+    .pulse-dot {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+main {
+    width: calc(100% - 308px);
+    min-height: 85vh;
+    margin-left: 308px;
+    padding: 22px clamp(20px, 3.2vw, 48px) 60px;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.sidebar-collapsed main {
+    width: 100%;
+    margin-left: 0;
+}
+
+.top-telemetry-bar {
+    max-width: 1320px;
+    margin: 0 auto 24px;
+    padding: 10px 16px 10px 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-crisp);
+    border-left: 4px solid var(--blue-bright);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--slate-600);
+}
+
+body:not(.sidebar-collapsed) .top-telemetry-bar {
+    padding-left: 16px;
+}
+
+.telemetry-bread {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.telemetry-bread span.tag {
+    padding: 2px 8px;
+    background: var(--navy);
+    color: #FFE0A0;
+    font-size: 11px;
+}
+
+.progress-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-bar-bg {
+    width: 120px;
+    height: 7px;
+    background: #E2E8F0;
+    border: 1px solid var(--border-crisp);
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--blue-bright);
+    transition: width 0.25s ease;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 1320px;
+    margin: auto;
+    animation: fadeIn 0.28s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--blue-bright);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 16px;
+    height: 2px;
+    background: var(--amber);
+}
+
+.section-heading h1 {
+    margin: 4px 0 8px;
+    font-size: clamp(28px, 3.8vw, 40px);
+}
+
+.section-heading p {
+    max-width: 780px;
+    color: var(--slate-600);
+    font-size: 15px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(36px, 5vw, 56px) clamp(24px, 4.5vw, 46px);
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #203A5B 0%, #254D83 60%, #315F9B 100%);
+    border: 1px solid var(--navy);
+    box-shadow: 6px 6px 0px rgba(32, 58, 91, 0.16);
+}
+
+.hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+}
+
+.hero-wave-svg {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    width: 480px;
+    max-width: 65%;
+    opacity: 0.32;
+    pointer-events: none;
+}
+
+.hero .eyebrow {
+    color: #FFE0A0;
+    position: relative;
+    z-index: 1;
+}
+.hero .eyebrow::before {
+    background: #FFE0A0;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 10px 0 14px;
+    color: #FFFFFF;
+    font-size: clamp(32px, 4.6vw, 52px);
+}
+
+.hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    color: #DCE9F8;
+    font-size: 15.5px;
+}
+
+.hero-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid var(--amber);
+    background: var(--amber);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.primary-btn:hover {
+    background: #FFE0A0;
+    transform: translate(-1px, -1px);
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(20, 42, 74, 0.45);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 12.5px;
+    transition: background 0.16s ease;
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.card {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-crisp);
+    border-top: 3px solid var(--blue-bright);
+    box-shadow: 4px 4px 0px rgba(32, 58, 91, 0.06);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--border-crisp);
+    border-bottom: 1.5px solid var(--border-crisp);
+    pointer-events: none;
+}
+
+.card.amber-accent {
+    border-top-color: var(--amber);
+}
+
+.card:hover {
+    border-color: var(--navy);
+    box-shadow: 5px 5px 0px rgba(32, 58, 91, 0.12);
+}
+
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--cyan-soft);
+    color: var(--blue-bright);
+    border: 1px solid rgba(49, 95, 155, 0.25);
+}
+
+.card.amber-accent .icon-box {
+    background: var(--amber-soft);
+    color: #9A6715;
+    border-color: rgba(233, 185, 104, 0.55);
+}
+
+.card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--slate-600);
+    background: var(--paper);
+    border: 1px solid var(--border-subtle);
+    padding: 2px 7px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-size: 17.5px;
+}
+
+.card p,
+.card li {
+    font-size: 14px;
+    color: var(--slate-600);
+}
+
+.card ul {
+    padding-left: 18px;
+}
+
+.card li {
+    margin-bottom: 7px;
+}
+
+.visual {
+    margin: 22px 0;
+    padding: 34px 26px;
+    background: linear-gradient(125deg, #203A5B, #254D83);
+    border: 1px solid var(--navy);
+    box-shadow: 5px 5px 0px rgba(32, 58, 91, 0.14);
+    color: #FFFFFF;
+    text-align: center;
+    position: relative;
+}
+
+.visual h2 {
+    color: #FFFFFF;
+    margin: 10px 0 8px;
+    font-size: clamp(22px, 3vw, 28px);
+}
+
+.visual p {
+    color: #DCE9F8;
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 14.5px;
+}
+
+.callout {
+    margin: 22px 0;
+    padding: 18px 22px;
+    background: #FFFDF7;
+    border: 1px solid #E2C68D;
+    border-left: 5px solid var(--amber);
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.callout.cyan-callout {
+    background: #F4F8FD;
+    border-color: #B6CBE4;
+    border-left-color: var(--blue-bright);
+}
+
+.callout-icon {
+    color: #B47B1D;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.callout.cyan-callout .callout-icon {
+    color: var(--blue-bright);
+}
+
+.callout h3 {
+    margin-bottom: 4px;
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.callout p {
+    font-size: 14px;
+    color: var(--slate-700);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.photo-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--border-crisp);
+    box-shadow: 4px 4px 0px rgba(32, 58, 91, 0.06);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-crisp);
+}
+
+.photo-card-body {
+    padding: 16px 18px;
+}
+
+.photo-card-body h3 {
+    margin-bottom: 6px;
+    font-size: 16.5px;
+}
+
+.photo-card-body p {
+    color: var(--slate-600);
+    font-size: 13.5px;
+}
+
+.photo-credit {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--slate-500);
+    font-size: 11px;
+}
+
+.tech-lab-panel {
+    margin: 22px 0;
+    background: #1B3354;
+    border: 1px solid var(--navy);
+    box-shadow: 5px 5px 0px rgba(32, 58, 91, 0.14);
+    overflow: hidden;
+    color: #F8FAFC;
+}
+
+.tech-lab-header {
+    padding: 12px 18px;
+    background: #203F70;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tech-lab-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #FFE0A0;
+    letter-spacing: 0.06em;
+}
+
+.lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lab-btn {
+    padding: 6px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F5F8FE;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.lab-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #FFFFFF;
+}
+
+.lab-btn.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.lab-btn.warn {
+    border-color: #E9B968;
+    color: #FFE0A0;
+}
+.lab-btn.warn:hover {
+    background: rgba(233, 185, 104, 0.25);
+}
+
+.lab-btn.danger {
+    border-color: #FCA5A5;
+    color: #FECACA;
+}
+.lab-btn.danger:hover {
+    background: rgba(239, 68, 68, 0.28);
+}
+
+.seismograph-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 225px;
+    background: #132540;
+}
+
+.seismograph-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.telemetry-readout-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    background: #1A3256;
+}
+
+.readout-cell {
+    padding: 11px 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: 'JetBrains Mono', monospace;
+}
+.readout-cell:last-child {
+    border-right: none;
+}
+
+.readout-cell span {
+    display: block;
+    font-size: 10px;
+    color: #BFD2EA;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.readout-cell strong {
+    font-size: 14.5px;
+    color: #FFFFFF;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 10px;
+    margin: 4px -10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    list-style: none;
+}
+
+.checklist-item:hover {
+    background: var(--paper);
+    border-color: var(--border-subtle);
+}
+
+.checklist-item input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue-bright);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checklist-item.checked span {
+    text-decoration: line-through;
+    color: var(--slate-500);
+}
+
+.readiness-bar-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-crisp);
+    border-left: 4px solid var(--blue-bright);
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.about-panel {
+    margin: 20px 0;
+    padding: 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-crisp);
+    border-top: 3px solid var(--navy);
+    box-shadow: 4px 4px 0px rgba(32, 58, 91, 0.06);
+}
+
+.help-list {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.help-list li {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-crisp);
+}
+
+.page-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid var(--blue-bright);
+    background: var(--blue-bright);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.16s ease;
+}
+
+.page-controls button:hover:not(:disabled) {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.page-controls button:disabled {
+    background: #E2E8F0;
+    border-color: var(--border-crisp);
+    color: var(--slate-500);
+    cursor: not-allowed;
+}
+
+.page-number {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+footer {
+    width: calc(100% - 308px);
+    margin-left: 308px;
+    padding: 30px 24px;
+    background: linear-gradient(165deg, #254D83, #203F70);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    color: #DCE9F8;
+    text-align: center;
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.sidebar-collapsed footer {
+    width: 100%;
+    margin-left: 0;
+}
+
+footer p {
+    font-size: 13px;
+    color: #DCE9F8;
+}
+
+.footer-attribution {
+    max-width: 720px;
+    margin: 0 auto 14px;
+    padding: 12px 18px;
+    background: rgba(20, 42, 74, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-left: 4px solid var(--amber);
+}
+
+.footer-attribution .copyright-line {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+}
+
+.footer-attribution .creator-line {
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFE0A0;
+}
+
+.footer-links {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+footer button {
+    border: 1px solid rgba(255, 224, 160, 0.3);
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFE0A0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+footer button:hover {
+    background: var(--amber);
+    color: var(--navy);
+}
+
+#topButton {
+    position: fixed;
+    z-index: 800;
+    right: 22px;
+    bottom: 22px;
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--navy);
+    background: var(--amber);
+    color: var(--navy);
+    box-shadow: 3px 3px 0px rgba(32, 58, 91, 0.2);
+    transition: transform 0.16s ease;
+}
+
+#topButton:hover {
+    transform: translate(-1px, -1px);
+}
+
+@media (max-width: 1150px) and (min-width: 851px) {
+    .cards,
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .telemetry-readout-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    main,
+    body.sidebar-collapsed main {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 20px 44px;
+    }
+
+    .top-telemetry-bar {
+        padding-left: 58px !important;
+    }
+
+    footer,
+    body.sidebar-collapsed footer {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        top: 23px;
+        left: 24px;
+    }
+
+    body:not(.sidebar-collapsed) .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        z-index: 900;
+        inset: 0;
+        background: rgba(20, 42, 74, 0.45);
+        backdrop-filter: blur(2px);
+    }
+
+    .cards,
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .telemetry-readout-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .sidebar {
+        top: 10px;
+        left: 10px;
+        bottom: 10px;
+        width: min(285px, calc(100vw - 32px));
+    }
+
+    main,
+    body.sidebar-collapsed main {
+        padding: 16px 14px 36px;
+    }
+
+    .menu-toggle {
+        top: 19px;
+        left: 18px;
+    }
+
+    .cards,
+    .photo-grid,
+    .telemetry-readout-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .page-controls {
+        flex-wrap: wrap;
+    }
+
+    .page-number {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quake-overlay" id="quakeOverlay" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="none">
+        <path class="crack" d="M720 0 L695 95 L735 155 L685 220 L725 280 L665 350 L695 420"/>
+        <path class="crack" d="M695 220 L605 255 L565 320 L495 345"/>
+        <path class="crack" d="M725 280 L825 310 L865 380 L955 410"/>
+        <path class="crack" d="M695 420 L615 480 L635 550 L555 620"/>
+        <path class="crack" d="M695 420 L775 490 L755 560 L835 640"/>
+    </svg>
+</div>
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-mark">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="2 12 6 12 9 4 13 20 16 9 18 12 22 12"></polyline>
+            </svg>
+        </div>
+        <div class="brand-text">
+            <strong>EARTHQUAKE<span>.</span></strong>
+            <small>SEISMIC EDU // PORTAL</small>
+        </div>
+    </div>
+
+    <div class="telemetry-pill">
+        <span><i class="pulse-dot"></i>SENSOR GRID</span>
+        <span style="color:#FFE0A0; font-weight:700;">ONLINE</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <p class="nav-label">Curriculum Modules</p>
+
+    <nav aria-label="Main navigation">
+        <button class="active" data-page="0">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <span class="nav-text">Home</span>
+            <span class="nav-code">00</span>
+        </button>
+        <button data-page="1">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="nav-text">Earthquakes</span>
+            <span class="nav-code">01</span>
+        </button>
+        <button data-page="2">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <span class="nav-text">Tectonic Plates</span>
+            <span class="nav-code">02</span>
+        </button>
+        <button data-page="3">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+            <span class="nav-text">Seismic Waves</span>
+            <span class="nav-code">03</span>
+        </button>
+        <button data-page="4">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <span class="nav-text">Measurement</span>
+            <span class="nav-code">04</span>
+        </button>
+        <button data-page="5">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span class="nav-text">Hazards</span>
+            <span class="nav-code">05</span>
+        </button>
+        <button data-page="6">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="nav-text">Preparedness</span>
+            <span class="nav-code">06</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <p class="nav-label">System & Support</p>
+
+    <nav aria-label="Support navigation">
+        <button data-page="7">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span class="nav-text">Help Center</span>
+            <span class="nav-code">07</span>
+        </button>
+        <button data-page="8">
+            <span class="nav-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </span>
+            <span class="nav-text">About Us</span>
+            <span class="nav-code">08</span>
+        </button>
+    </nav>
+
+    <button class="tremor-toggle-btn" id="tremorToggleBtn" type="button" title="Toggle subtle seismic tremor effect on navigation">
+        <span>TREMOR FX</span>
+        <span id="tremorStatus" style="color:#FFE0A0; font-weight:700;">ON</span>
+    </button>
+
+    <div class="sidebar-note">
+        <div class="sidebar-note-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <p><strong>Stay informed.</strong><br>Stay prepared. Stay safe.</p>
+    </div>
+
+</aside>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-controls="sidebar"
+        aria-expanded="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+</button>
+
+
+<main>
+
+<div class="top-telemetry-bar">
+    <div class="telemetry-bread">
+        <span class="tag" id="topModuleTag">MOD // 00</span>
+        <span id="topModuleName">OVERVIEW & OBSERVATORY</span>
+    </div>
+    <div class="progress-track">
+        <span id="topProgressText">1 / 9</span>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="topProgressFill" style="width: 11.11%;"></div>
+        </div>
+    </div>
+</div>
+
+<section class="page active" id="home">
+
+    <div class="hero">
+        <div class="hero-grid-bg"></div>
+        <svg class="hero-wave-svg" viewBox="0 0 500 140" fill="none">
+            <path d="M0 70 L90 70 L110 55 L125 88 L145 20 L168 125 L190 10 L215 130 L240 42 L262 96 L285 62 L310 76 L500 70" stroke="#38BDF8" stroke-width="2.5"/>
+        </svg>
+        <div class="eyebrow">Earthquake Awareness // Observatory</div>
+        <h1>Understand. Prepare. Stay Safe.</h1>
+        <p>
+            Discover the science behind earthquakes, understand their effects, and learn how to
+            protect yourself and your community through awareness and preparation.
+        </p>
+        <div class="hero-actions">
+            <button class="primary-btn" onclick="showPage(1)">
+                Explore the Topic
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button class="secondary-btn" onclick="showPage(4)">
+                Launch Live Seismograph Lab
+            </button>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <span class="card-tag">PILLAR // 01</span>
+            </div>
+            <h3>Understand</h3>
+            <p>Learn why earthquakes happen and how Earth's movements shape our planet.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <span class="card-tag">PILLAR // 02</span>
+            </div>
+            <h3>Discover</h3>
+            <p>Explore tectonic plates, seismic waves, earthquake measurements, and natural hazards.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="card-tag">PILLAR // 03</span>
+            </div>
+            <h3>Prepare</h3>
+            <p>Discover safety practices that can help you respond during and after an earthquake.</p>
+        </div>
+    </div>
+
+    <div class="section-heading" style="margin-top: 34px;">
+        <div class="eyebrow">Visual Gallery</div>
+        <h2 style="font-size: 26px;">Earthquakes in Pictures</h2>
+        <p>These photographs help illustrate earthquake science, monitoring, and preparedness.</p>
+    </div>
+
+    <div class="photo-grid">
+        <article class="photo-card">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85"
+                 onerror="this.src='https://placehold.co/900x500/0F172A/38BDF8?text=Ocean+and+Tsunami+Hazards'"
+                 alt="Ocean waves">
+            <div class="photo-card-body">
+                <h3>Ocean and Tsunami Hazards</h3>
+                <p>Some undersea earthquakes can displace water and generate tsunami waves.</p>
+            </div>
+        </article>
+
+        <article class="photo-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"
+                 onerror="this.src='https://placehold.co/900x500/0F172A/38BDF8?text=Earth+Changing+Surface'"
+                 alt="Mountain landscape">
+            <div class="photo-card-body">
+                <h3>Earth's Changing Surface</h3>
+                <p>Earth's surface is shaped by natural processes, including tectonic movement.</p>
+            </div>
+        </article>
+
+        <article class="photo-card">
+            <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85"
+                 onerror="this.src='https://placehold.co/900x500/0F172A/38BDF8?text=Science+and+Monitoring'"
+                 alt="Scientific equipment">
+            <div class="photo-card-body">
+                <h3>Science and Monitoring</h3>
+                <p>Scientists use instruments and data to study ground movement and earthquakes.</p>
+            </div>
+        </article>
+    </div>
+
+    <p class="photo-credit">
+        // SOURCE NOTE: Photos are illustrative and loaded from Unsplash. Replace with credited seismic archive photography if required.
+    </p>
+
+    <div class="callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div>
+            <h3>Why Earthquake Awareness Matters</h3>
+            <p>Knowledge and preparation can help reduce risks, prevent injuries, and build safer communities.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="earthquake">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 01</div>
+        <h1>What Is an Earthquake?</h1>
+        <p>Understanding the natural movement beneath Earth's surface.</p>
+    </div>
+
+    <div class="visual">
+        <svg width="280" height="90" viewBox="0 0 280 90" fill="none" style="margin: 0 auto 8px; display:block;">
+            <rect x="20" y="25" width="115" height="42" rx="6" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
+            <rect x="145" y="17" width="115" height="42" rx="6" fill="#1E3A5F" stroke="#F59E0B" stroke-width="1.5"/>
+            <line x1="140" y1="8" x2="140" y2="82" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="140" cy="44" r="7" fill="#F59E0B"/>
+            <circle cx="140" cy="44" r="16" stroke="#F59E0B" stroke-width="1.2" opacity="0.65"/>
+            <circle cx="140" cy="44" r="26" stroke="#38BDF8" stroke-width="1" opacity="0.4"/>
+        </svg>
+        <h2>The Ground Beneath Us Is Always Moving</h2>
+        <p>Earthquakes are natural events caused by the sudden release of energy within Earth's crust.</p>
+    </div>
+
+    <p style="font-size: 16px; color: var(--slate-700); max-width: 920px;">
+        An earthquake is the shaking of the ground caused by the sudden movement of rocks along a fault.
+        This movement releases energy that travels through the Earth in the form of seismic waves.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <span class="card-tag">MECHANISM 01</span>
+            </div>
+            <h3>Energy Release</h3>
+            <p>Stress builds up in rocks until they suddenly move, releasing stored elastic strain energy.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M4 4h16M12 4v16"/></svg>
+                </div>
+                <span class="card-tag">MECHANISM 02</span>
+            </div>
+            <h3>Fault Movement</h3>
+            <p>Faults are fractures in Earth's crust where rock blocks can slip relative to one another.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <span class="card-tag">MECHANISM 03</span>
+            </div>
+            <h3>Ground Shaking</h3>
+            <p>Released energy radiates outward through the Earth and produces ground vibrations.</p>
+        </div>
+    </div>
+
+    <div class="callout cyan-callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div>
+            <h3>Did You Know?</h3>
+            <p>Earthquakes can happen beneath oceans as well as on land. Undersea earthquakes can sometimes generate tsunamis.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="tectonic">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 02</div>
+        <h1>Tectonic Plates & Fault Lines</h1>
+        <p>Discover how the movement of Earth's outer layer contributes to earthquakes.</p>
+    </div>
+
+    <div class="photo-card" style="margin-bottom: 22px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tectonic_plates_%282005%29.svg/1280px-Tectonic_plates_%282005%29.svg.png"
+             onerror="this.src='https://placehold.co/1200x420/0F172A/38BDF8?text=Global+Tectonic+Plate+Boundaries+Map'"
+             alt="Map of Earth's major tectonic plates"
+             style="height:auto;max-height:400px;object-fit:contain;background:#F1F5F9;padding:16px;">
+        <div class="photo-card-body">
+            <h3>Earth's Major Tectonic Plates</h3>
+            <p>Earth's outer shell (lithosphere) is divided into rigid, slowly moving tectonic plates.</p>
+        </div>
+    </div>
+
+    <p style="font-size: 16px; color: var(--slate-700); max-width: 920px;">
+        Earth's outer shell is divided into large pieces called tectonic plates. These plates move slowly over the Earth's
+        mantle. Their interactions can cause earthquakes, volcanic activity, and mountain formation.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></svg>
+                </div>
+                <span class="card-tag">BOUNDARY // DIV</span>
+            </div>
+            <h3>Divergent Boundary</h3>
+            <p>Two tectonic plates move away from each other. New crust forms as magma rises between them.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 8 11 12 7 16"/><polyline points="17 8 13 12 17 16"/><line x1="2" y1="12" x2="11" y2="12"/><line x1="22" y1="12" x2="13" y2="12"/></svg>
+                </div>
+                <span class="card-tag">BOUNDARY // CON</span>
+            </div>
+            <h3>Convergent Boundary</h3>
+            <p>Two plates move toward each other. One plate may subduct beneath another, or the crust compresses into mountains.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 9 5 13 9"/><line x1="9" y1="5" x2="9" y2="19"/><polyline points="11 15 15 19 19 15"/><line x1="15" y1="19" x2="15" y2="5"/></svg>
+                </div>
+                <span class="card-tag">BOUNDARY // TRN</span>
+            </div>
+            <h3>Transform Boundary</h3>
+            <p>Two plates slide horizontally past each other along strike-slip faults, generating shallow earthquakes.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+            <h3>What Is a Fault Line?</h3>
+            <p>A fault is a fracture or zone of fractures in Earth's crust where movement has occurred or can occur.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="waves">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 03</div>
+        <h1>Focus, Epicenter & Seismic Waves</h1>
+        <p>Learn the important terms used to describe the origin and movement of an earthquake.</p>
+    </div>
+
+    <div class="tech-lab-panel">
+        <div class="tech-lab-header">
+            <div class="tech-lab-title">
+                <span>WAVE PROPAGATION SIMULATOR</span>
+            </div>
+            <div class="lab-controls" id="waveModeBtns">
+                <button class="lab-btn active" type="button" onclick="setWaveType('p', this)">P-WAVE (COMPRESSIONAL)</button>
+                <button class="lab-btn" type="button" onclick="setWaveType('s', this)">S-WAVE (SHEAR)</button>
+                <button class="lab-btn" type="button" onclick="setWaveType('surface', this)">SURFACE WAVE</button>
+            </div>
+        </div>
+        <div style="padding: 18px; background: #132540;">
+            <canvas id="waveSimCanvas" style="width: 100%; height: 150px; display: block;"></canvas>
+        </div>
+        <div style="padding: 12px 18px; background: #1A3256; border-top: 1px solid rgba(255,255,255,0.2); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #DCE9F8;" id="waveSimCaption">
+            P-WAVE: Particles oscillate parallel to wave travel direction (push-pull compression). Velocity: ~6–8 km/s.
+        </div>
+    </div>
+
+    <div class="photo-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Earthquake_wave.svg/1024px-Earthquake_wave.svg.png"
+             onerror="this.src='https://placehold.co/1024x340/0F172A/38BDF8?text=Focus,+Epicenter+and+Seismic+Wave+Propagation+Diagram'"
+             alt="Diagram showing seismic waves"
+             style="height:auto;max-height:330px;object-fit:contain;background:#F1F5F9;padding:14px;">
+        <div class="photo-card-body">
+            <h3>Earthquake and Seismic Wave Diagram</h3>
+            <p>Seismic waves spread outward in all directions from the earthquake's subsurface hypocenter.</p>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">ORIGIN // SUBSURFACE</span>
+            </div>
+            <h3>Focus (Hypocenter)</h3>
+            <p>The point inside the Earth where an earthquake begins and strain energy is first released.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <span class="card-tag">PROJECTION // SURFACE</span>
+            </div>
+            <h3>Epicenter</h3>
+            <p>The point on Earth's surface located vertically above the earthquake's focus.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">PROPAGATION // ENERGY</span>
+            </div>
+            <h3>Seismic Waves</h3>
+            <p>Waves of elastic energy that travel through Earth's interior and along its surface after rupture.</p>
+        </div>
+    </div>
+
+    <h2 style="margin:32px 0 14px; font-size: 24px;">Types of Seismic Waves</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">BODY WAVE // 01</span>
+            </div>
+            <h3>P-Waves (Primary)</h3>
+            <p>Primary waves are the fastest seismic waves. They compress and expand materials as they travel through solids and liquids.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">BODY WAVE // 02</span>
+            </div>
+            <h3>S-Waves (Secondary)</h3>
+            <p>Secondary waves shear material perpendicular to their direction of travel and cannot pass through liquids.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <span class="card-tag">SURFACE WAVE // 03</span>
+            </div>
+            <h3>Surface Waves</h3>
+            <p>Love and Rayleigh waves travel along Earth's outer surface and produce the strongest ground shaking.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="measurement">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 04</div>
+        <h1>Measuring Earthquakes</h1>
+        <p>Scientists use specialized instruments and standardized scales to study earthquake activity.</p>
+    </div>
+
+    <div class="tech-lab-panel">
+        <div class="tech-lab-header">
+            <div class="tech-lab-title">
+                <i class="pulse-dot"></i>
+                <span>LIVE SEISMOGRAPH STATION // DRUM RECORDER</span>
+            </div>
+            <div class="lab-controls">
+                <button class="lab-btn" type="button" onclick="triggerSeismogramEvent(3.6, 'MINOR TREMOR')">SIMULATE M3.6</button>
+                <button class="lab-btn warn" type="button" onclick="triggerSeismogramEvent(5.8, 'MODERATE QUAKE')">SIMULATE M5.8</button>
+                <button class="lab-btn danger" type="button" onclick="triggerSeismogramEvent(7.6, 'MAJOR RUPTURE')">SIMULATE M7.6</button>
+            </div>
+        </div>
+        <div class="seismograph-canvas-wrap">
+            <canvas id="seismographCanvas"></canvas>
+        </div>
+        <div class="telemetry-readout-strip">
+            <div class="readout-cell">
+                <span>STATUS</span>
+                <strong id="seisStatus" style="color:#4ADE80;">BACKGROUND NOISE</strong>
+            </div>
+            <div class="readout-cell">
+                <span>PEAK MAGNITUDE</span>
+                <strong id="seisMag" style="color:#FFE0A0;">M 1.2</strong>
+            </div>
+            <div class="readout-cell">
+                <span>MAX AMPLITUDE</span>
+                <strong id="seisAmp">0.04 mm</strong>
+            </div>
+            <div class="readout-cell">
+                <span>EST. MMI INTENSITY</span>
+                <strong id="seisMmi">I (Not Felt)</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <span class="card-tag">METRIC // ENERGY</span>
+            </div>
+            <h3>Magnitude</h3>
+            <p>Magnitude describes the total energy size of an earthquake at its source based on seismic wave measurements.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <span class="card-tag">METRIC // IMPACT</span>
+            </div>
+            <h3>Intensity</h3>
+            <p>Intensity (Modified Mercalli Scale) describes the observed shaking and damage at a specific location.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <span class="card-tag">INSTRUMENT</span>
+            </div>
+            <h3>Seismograph</h3>
+            <p>A sensitive scientific instrument used to detect, amplify, and record ground motion caused by seismic waves.</p>
+        </div>
+    </div>
+
+    <div class="callout cyan-callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div>
+            <h3>Magnitude vs. Intensity</h3>
+            <p>Magnitude is a single value describing the earthquake's energy release, while intensity varies across locations depending on distance and local soil conditions.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="hazards">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 05</div>
+        <h1>Earthquake Hazards & Tsunamis</h1>
+        <p>Earthquakes can create primary and secondary hazards that affect people, buildings, and coastlines.</p>
+    </div>
+
+    <div class="tech-lab-panel">
+        <div class="tech-lab-header">
+            <div class="tech-lab-title">
+                <span>SCHEMATIC // SUBDUCTION &amp; TSUNAMI GENERATION</span>
+            </div>
+            <span class="mono" style="font-size:11px; color:#DCE9F8;">SEAFLOOR UPLIFT → WATER COLUMN DISPLACEMENT</span>
+        </div>
+        <div style="padding: 20px; background: #132540;">
+            <svg viewBox="0 0 900 250" width="100%" height="auto" style="display:block; max-height: 260px;">
+                <defs>
+                    <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#315F9B" stop-opacity="0.65"/>
+                        <stop offset="100%" stop-color="#203F70" stop-opacity="0.95"/>
+                    </linearGradient>
+                </defs>
+                <path d="M 0 95 Q 240 95 290 58 Q 340 95 580 95 Q 690 95 755 62 L 790 115 L 0 115 Z" fill="url(#oceanGrad)"/>
+                <path d="M 0 95 Q 240 95 290 58 Q 340 95 580 95 Q 690 95 755 62" fill="none" stroke="#93C5FD" stroke-width="2.5"/>
+                <path d="M 0 140 L 290 140 L 520 245 L 0 245 Z" fill="#1E3A5F" stroke="#6488B4" stroke-width="1.5"/>
+                <path d="M 290 140 L 290 115 L 650 115 L 775 115 L 820 75 L 900 75 L 900 245 L 520 245 Z" fill="#2A4B7C" stroke="#8FB0D8" stroke-width="1.5"/>
+                <line x1="290" y1="138" x2="290" y2="75" stroke="#E9B968" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <polygon points="290,68 284,80 296,80" fill="#E9B968"/>
+                <line x1="350" y1="78" x2="520" y2="78" stroke="#93C5FD" stroke-width="2"/>
+                <polygon points="528,78 516,73 516,83" fill="#93C5FD"/>
+                <rect x="339" y="159" width="12" height="12" fill="#E9B968"/>
+                <rect x="331" y="151" width="28" height="28" fill="none" stroke="#E9B968" stroke-width="1.4"/>
+                <text x="24" y="132" fill="#DCE9F8" font-family="JetBrains Mono, monospace" font-size="11">OCEANIC PLATE (SUBDUCTING)</text>
+                <text x="225" y="45" fill="#FFE0A0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">1. SEAFLOOR UPLIFT</text>
+                <text x="385" y="65" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">2. TSUNAMI WAVE TRAIN</text>
+                <text x="720" y="48" fill="#FECACA" font-family="JetBrains Mono, monospace" font-size="11" font-weight="bold">3. COASTAL SHOALING</text>
+                <text x="368" y="170" fill="#FFE0A0" font-family="JetBrains Mono, monospace" font-size="11">MEGATHRUST FOCUS</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="2"/><line x1="15" y1="22" x2="15" y2="2"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 01</span>
+            </div>
+            <h3>Ground Shaking</h3>
+            <p>Seismic vibrations can damage buildings, roads, bridges, and critical infrastructure.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18L14 6l-5 8-3-4-3 10z"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 02</span>
+            </div>
+            <h3>Landslides</h3>
+            <p>Strong shaking can destabilize steep slopes, causing soil and rockslides.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 03</span>
+            </div>
+            <h3>Tsunamis</h3>
+            <p>Undersea earthquakes can displace massive volumes of ocean water and generate destructive waves.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 04</span>
+            </div>
+            <h3>Liquefaction</h3>
+            <p>Water-saturated sandy soil can temporarily lose stiffness during strong shaking, causing structures to sink or tilt.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 05</span>
+            </div>
+            <h3>Surface Rupture</h3>
+            <p>Direct displacement along a fault can break or offset the ground surface, roads, and pipelines.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                </div>
+                <span class="card-tag">HAZARD // 06</span>
+            </div>
+            <h3>Secondary Hazards</h3>
+            <p>Earthquakes may trigger fires from ruptured gas lines, chemical spills, and utility outages.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+            <h3>Tsunami Safety Reminder</h3>
+            <p>If you are near the coast and experience strong or prolonged earthquake shaking, move to higher ground or inland immediately when it is safe to do so. Follow official evacuation instructions.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="page" id="preparedness">
+
+    <div class="section-heading">
+        <div class="eyebrow">Section // 06</div>
+        <h1>Earthquake Preparedness</h1>
+        <p>Preparation helps individuals and families respond more safely before, during, and after an earthquake.</p>
+    </div>
+
+    <div class="visual">
+        <div style="display:inline-grid; place-items:center; width:54px; height:54px; border: 1px solid rgba(255,224,160,0.45); background:rgba(255,255,255,0.12); color:#FFE0A0; margin-bottom:6px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h2>Be Prepared Before It Happens</h2>
+        <p>Stay informed, prepare emergency supplies, and know your evacuation routes.</p>
+    </div>
+
+    <div class="readiness-bar-card">
+        <div>
+            <span class="mono" style="font-size:11px; color:var(--blue-bright); font-weight:700;">INTERACTIVE PROTOCOL CHECKLIST</span>
+            <h3 style="font-size:17px; margin-top:2px;">Household Readiness Tracker</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px;">
+            <div class="progress-bar-bg" style="width: 150px; height: 8px;">
+                <div class="progress-bar-fill" id="prepProgressFill" style="width: 0%;"></div>
+            </div>
+            <span class="mono" id="prepProgressLabel" style="font-size:13px; font-weight:700; color:var(--slate-900);">0 / 15</span>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </div>
+                <span class="card-tag">PHASE // 01</span>
+            </div>
+            <h3>Before an Earthquake</h3>
+            <ul style="padding-left:0;">
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Prepare an emergency go-bag kit.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Secure heavy furniture &amp; shelves.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Identify safe spots in every room.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Plan family communication contacts.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Learn local evacuation routes.</span></li>
+            </ul>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                </div>
+                <span class="card-tag">PHASE // 02</span>
+            </div>
+            <h3>During an Earthquake</h3>
+            <ul style="padding-left:0;">
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Drop, Cover, and Hold On.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Protect your head and neck.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Stay away from glass windows.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Remain indoors until shaking stops.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Follow official safety guidance.</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <span class="card-tag">PHASE // 03</span>
+            </div>
+            <h3>After an Earthquake</h3>
+            <ul style="padding-left:0;">
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Expect and prepare for aftershocks.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Check for injuries and gas/water leaks.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Evacuate damaged buildings carefully.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Avoid downed power lines &amp; debris.</span></li>
+                <li class="checklist-item"><input type="checkbox" onchange="updatePrepProgress()"><span>Monitor official emergency broadcasts.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+            <h3>Remember: Drop, Cover, and Hold On!</h3>
+            <p>Drop to your hands and knees, take cover under a sturdy table or desk if available, and hold on until the shaking stops. If there is no shelter nearby, protect your head and neck with your arms.</p>
+        </div>
+    </div>
+
+    <div class="visual">
+        <h2>Knowledge Saves Lives.</h2>
+        <p>Understand the risks. Prepare your surroundings. Help build a safer community.</p>
+    </div>
+
+</section>
+
+<section class="page" id="help">
+
+    <div class="section-heading">
+        <div class="eyebrow">System Guide // 07</div>
+        <h1>Help &amp; Frequently Asked Questions</h1>
+        <p>Need help exploring the observatory portal? Here is a quick operational guide.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <span class="card-tag">GUIDE // 01</span>
+            </div>
+            <h3>How do I navigate?</h3>
+            <p>Use the navigation sidebar on the left to open any module directly, or use the Previous and Next buttons at the bottom of each page.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <span class="card-tag">GUIDE // 02</span>
+            </div>
+            <h3>Where are the science lessons?</h3>
+            <p>Select Earthquakes (01), Tectonic Plates (02), Seismic Waves (03), Measurement (04), or Hazards (05) to explore interactive lessons.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <div class="icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="card-tag">GUIDE // 03</span>
+            </div>
+            <h3>Where are the safety checklists?</h3>
+            <p>Open the Preparedness module (06) for interactive before, during, and after earthquake checklists and protocols.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <div class="callout-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+            <h3>Important Safety Reminder</h3>
+            <p>This website is designed for educational and simulation purposes. During an actual seismic emergency, always follow instructions from local authorities and official disaster-management agencies (such as PHIVOLCS or USGS).</p>
+        </div>
+    </div>
+
+    <div class="about-panel">
+        <h3>Portal Navigation &amp; Interactive Controls</h3>
+        <ul class="help-list">
+            <li>Select any module in the left observatory sidebar to jump directly to that section.</li>
+            <li>Use the <strong>Previous</strong> and <strong>Next</strong> buttons at the bottom of each view—or your keyboard Left/Right arrow keys—to step sequentially through the curriculum.</li>
+            <li>Use the <strong>TREMOR FX</strong> toggle in the bottom-left sidebar to enable or disable the subtle seismic micro-tremor transition animation.</li>
+            <li>On mobile or tablet viewports, tap the top-left menu button to toggle the navigation drawer.</li>
+        </ul>
+    </div>
+
+</section>
+
+<section class="page" id="about">
+
+    <div class="section-heading">
+        <div class="eyebrow">Project Documentation // 08</div>
+        <h1>About Us</h1>
+        <p>Learn more about the educational mission, scientific design, and purpose of this portal.</p>
+    </div>
+
+    <div class="about-panel">
+        <div class="icon-box" style="margin-bottom: 14px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h2 style="margin-bottom:12px;">Our Mission</h2>
+        <p style="margin-bottom: 14px; font-size: 15.5px;">
+            <strong>Earthquake Awareness</strong> was created to share clear, accessible, and scientifically grounded information about earthquakes, their tectonic causes, seismic wave mechanics, and practical community preparedness.
+        </p>
+        <p style="font-size: 15px; color: var(--slate-600);">
+            By combining structured educational modules with interactive technical visualizations—such as real-time seismogram simulations and wave propagation models—we aim to empower students, families, and communities to turn scientific understanding into life-saving readiness.
+        </p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">DESIGN PRINCIPLE 01</span>
+            </div>
+            <h3>Clarity &amp; Accessibility</h3>
+            <p>Complex geophysical concepts broken down into concise, structured modules readable across desktop and mobile devices.</p>
+        </div>
+        <div class="card">
+            <div class="card-header-row">
+                <span class="card-tag">DESIGN PRINCIPLE 02</span>
+            </div>
+            <h3>Interactive Science</h3>
+            <p>Hands-on simulations help learners visualize how P-waves, S-waves, magnitude, and subduction zones operate in real time.</p>
+        </div>
+        <div class="card amber-accent">
+            <div class="card-header-row">
+                <span class="card-tag">DESIGN PRINCIPLE 03</span>
+            </div>
+            <h3>Actionable Safety</h3>
+            <p>Practical checklists and clear emergency protocols ensure knowledge translates directly into effective response during shaking.</p>
+        </div>
+    </div>
+
+</section>
+
+<div class="page-controls">
+    <button id="prevBtn" type="button" onclick="changePage(-1)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Previous
+    </button>
+    <span class="page-number" id="pageNumberDisplay">MODULE 00 OF 08</span>
+    <button id="nextBtn" type="button" onclick="changePage(1)">
+        Next
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+</div>
+
+</main>
+
+<footer>
+    <div class="footer-attribution">
+        <p class="copyright-line">&copy; 2026 Earthquake Awareness | Educational Project</p>
+        <p class="creator-line">Created by: Lance Cedric G. Celi | HUMCOM1 - IDA 2</p>
+    </div>
+    <p style="font-size: 12px; color: #DCE9F8;">Understand the science. Prepare your environment. Protect your community.</p>
+    <div class="footer-links">
+        <button type="button" onclick="showPage(0)">[00] Home</button>
+        <button type="button" onclick="showPage(1)">[01] Earthquakes</button>
+        <button type="button" onclick="showPage(4)">[04] Measurement Lab</button>
+        <button type="button" onclick="showPage(6)">[06] Preparedness</button>
+        <button type="button" onclick="showPage(7)">[07] Help</button>
+        <button type="button" onclick="showPage(8)">[08] About</button>
+    </div>
+</footer>
+
+<button id="topButton" type="button" aria-label="Scroll back to top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+
+<script>
+
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('.sidebar nav button[data-page]');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const pageNumberDisplay = document.getElementById('pageNumberDisplay');
+const topModuleTag = document.getElementById('topModuleTag');
+const topModuleName = document.getElementById('topModuleName');
+const topProgressText = document.getElementById('topProgressText');
+const topProgressFill = document.getElementById('topProgressFill');
+
+const moduleTitles = [
+    'OVERVIEW & OBSERVATORY',
+    'WHAT IS AN EARTHQUAKE?',
+    'TECTONIC PLATES & FAULTS',
+    'FOCUS, EPICENTER & WAVES',
+    'MEASURING EARTHQUAKES',
+    'HAZARDS & TSUNAMIS',
+    'EARTHQUAKE PREPAREDNESS',
+    'HELP & SYSTEM GUIDE',
+    'ABOUT THIS PROJECT'
+];
+
+let currentPage = 0;
+let tremorEnabled = true;
+
+function triggerTremorEffect() {
+    if (!tremorEnabled) return;
+    const overlay = document.getElementById('quakeOverlay');
+    const sidebar = document.getElementById('sidebar');
+
+    overlay.classList.remove('active');
+    sidebar.classList.remove('quaking');
+    void overlay.offsetWidth; // Force reflow
+    overlay.classList.add('active');
+    sidebar.classList.add('quaking');
+
+    setTimeout(() => {
+        overlay.classList.remove('active');
+        sidebar.classList.remove('quaking');
+    }, 760);
+}
+
+function showPage(index, skipTremor = false) {
+    if (index < 0 || index >= pages.length) return;
+    currentPage = index;
+
+    pages.forEach((p, i) => p.classList.toggle('active', i === index));
+    navButtons.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.page) === index);
+    });
+
+    const paddedIndex = String(index).padStart(2, '0');
+    const totalPadded = String(pages.length - 1).padStart(2, '0');
+    pageNumberDisplay.textContent = `MODULE ${paddedIndex} OF ${totalPadded}`;
+    topModuleTag.textContent = `MOD // ${paddedIndex}`;
+    topModuleName.textContent = moduleTitles[index] || 'MODULE';
+    topProgressText.textContent = `${index + 1} / ${pages.length}`;
+    topProgressFill.style.width = `${((index + 1) / pages.length) * 100}%`;
+
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === pages.length - 1;
+
+    if (!skipTremor) {
+        triggerTremorEffect();
+    }
+
+    // Close drawer automatically on mobile viewports
+    if (window.innerWidth <= 850) {
+        document.body.classList.add('sidebar-collapsed');
+        document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Resize canvases if switching to interactive lab pages
+    if (index === 3) resizeWaveSimCanvas();
+    if (index === 4) resizeSeismoCanvas();
+}
+
+function changePage(delta) {
+    showPage(currentPage + delta);
+}
+
+navButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        showPage(Number(btn.dataset.page));
+    });
+});
+
+// Sidebar toggle & responsive initial state
+const menuToggle = document.getElementById('menuToggle');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+function toggleSidebar() {
+    const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
+    menuToggle.setAttribute('aria-expanded', String(!isCollapsed));
+}
+
+menuToggle.addEventListener('click', toggleSidebar);
+sidebarBackdrop.addEventListener('click', toggleSidebar);
+
+if (window.innerWidth <= 850) {
+    document.body.classList.add('sidebar-collapsed');
+    menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+// Tremor FX toggle
+document.getElementById('tremorToggleBtn').addEventListener('click', () => {
+    tremorEnabled = !tremorEnabled;
+    const statusEl = document.getElementById('tremorStatus');
+    statusEl.textContent = tremorEnabled ? 'ON' : 'OFF';
+    statusEl.style.color = tremorEnabled ? '#FFE0A0' : '#BFD2EA';
+    if (tremorEnabled) triggerTremorEffect();
+});
+
+// Back-to-top visibility
+const topButton = document.getElementById('topButton');
+window.addEventListener('scroll', () => {
+    topButton.style.display = window.scrollY > 280 ? 'grid' : 'none';
+});
+
+// Keyboard Left/Right navigation (when not focused in an input)
+document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') changePage(1);
+    if (e.key === 'ArrowLeft') changePage(-1);
+});
+
+
+function updatePrepProgress() {
+    const checkboxes = document.querySelectorAll('#preparedness input[type="checkbox"]');
+    let checkedCount = 0;
+    checkboxes.forEach((cb) => {
+        const li = cb.closest('.checklist-item');
+        if (cb.checked) {
+            checkedCount++;
+            li.classList.add('checked');
+        } else {
+            li.classList.remove('checked');
+        }
+    });
+    const pct = Math.round((checkedCount / checkboxes.length) * 100);
+    document.getElementById('prepProgressFill').style.width = `${pct}%`;
+    document.getElementById('prepProgressLabel').textContent = `${checkedCount} / ${checkboxes.length} (${pct}%)`;
+}
+
+
+let waveType = 'p';
+let wavePhase = 0;
+const waveCanvas = document.getElementById('waveSimCanvas');
+const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+
+const waveCaptions = {
+    p: 'P-WAVE: Particles oscillate parallel to wave travel direction (push-pull compression). Velocity: ~6–8 km/s.',
+    s: 'S-WAVE: Particles oscillate perpendicular to wave travel direction (transverse shear). Velocity: ~3.5–4.5 km/s.',
+    surface: 'SURFACE WAVE: Elliptical rolling motion along Earth’s crust; slowest velocity but highest structural impact.'
+};
+
+function setWaveType(type, btnEl) {
+    waveType = type;
+    document.querySelectorAll('#waveModeBtns .lab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    document.getElementById('waveSimCaption').textContent = waveCaptions[type];
+}
+
+function resizeWaveSimCanvas() {
+    if (!waveCanvas) return;
+    const rect = waveCanvas.getBoundingClientRect();
+    if (rect.width > 0) {
+        waveCanvas.width = rect.width * window.devicePixelRatio;
+        waveCanvas.height = rect.height * window.devicePixelRatio;
+    }
+}
+
+function renderWaveSim() {
+    if (waveCtx && currentPage === 3) {
+        const w = waveCanvas.width;
+        const h = waveCanvas.height;
+        waveCtx.clearRect(0, 0, w, h);
+
+        const cols = 34;
+        const rows = 5;
+        const padX = w * 0.06;
+        const padY = h * 0.22;
+        const stepX = (w - padX * 2) / (cols - 1);
+        const stepY = (h - padY * 2) / (rows - 1);
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const baseX = padX + c * stepX;
+                const baseY = padY + r * stepY;
+                const k = c * 0.42 - wavePhase;
+                let dx = 0;
+                let dy = 0;
+
+                if (waveType === 'p') {
+                    dx = Math.sin(k) * (stepX * 0.36);
+                } else if (waveType === 's') {
+                    dy = Math.sin(k) * (stepY * 0.42);
+                } else {
+                    const depthAtten = 1 - (r / rows) * 0.65;
+                    dx = Math.cos(k) * (stepX * 0.28) * depthAtten;
+                    dy = Math.sin(k) * (stepY * 0.45) * depthAtten;
+                }
+
+                const isHighlighted = c === 12;
+                waveCtx.fillStyle = isHighlighted ? '#E9B968' : '#93C5FD';
+                const size = isHighlighted ? 8 : 5;
+                waveCtx.fillRect(baseX + dx - size / 2, baseY + dy - size / 2, size, size);
+            }
+        }
+        wavePhase += 0.09;
+    }
+    requestAnimationFrame(renderWaveSim);
+}
+
+// =========================================
+// SECTION 04: REAL-TIME SEISMOGRAPH CANVAS
+// =========================================
+const seismoCanvas = document.getElementById('seismographCanvas');
+const seismoCtx = seismoCanvas ? seismoCanvas.getContext('2d') : null;
+let seismoSamples = [];
+let activeQuakeEnergy = 0;
+let activeQuakeTimer = 0;
+
+function resizeSeismoCanvas() {
+    if (!seismoCanvas) return;
+    const rect = seismoCanvas.getBoundingClientRect();
+    if (rect.width > 0) {
+        seismoCanvas.width = rect.width * window.devicePixelRatio;
+        seismoCanvas.height = rect.height * window.devicePixelRatio;
+    }
+}
+
+function triggerSeismogramEvent(magnitude, label) {
+    activeQuakeEnergy = Math.pow(10, (magnitude - 3) * 0.42) * 14;
+    activeQuakeTimer = 150;
+
+    const statusEl = document.getElementById('seisStatus');
+    const magEl = document.getElementById('seisMag');
+    const ampEl = document.getElementById('seisAmp');
+    const mmiEl = document.getElementById('seisMmi');
+
+    statusEl.textContent = label;
+    statusEl.style.color = magnitude >= 7 ? '#FCA5A5' : (magnitude >= 5 ? '#FFE0A0' : '#93C5FD');
+    magEl.textContent = `M ${magnitude.toFixed(1)}`;
+    ampEl.textContent = `${(Math.pow(10, magnitude - 3) * 0.8).toFixed(2)} mm`;
+    mmiEl.textContent = magnitude >= 7 ? 'VIII (Severe)' : (magnitude >= 5 ? 'VI (Strong)' : 'III (Weak)');
+
+    triggerTremorEffect();
+}
+
+function renderSeismograph() {
+    if (seismoCtx) {
+        const w = seismoCanvas.width;
+        const h = seismoCanvas.height;
+
+        if (w > 0 && h > 0) {
+            // Generate next sample
+            let noise = (Math.random() - 0.5) * 4;
+            if (activeQuakeTimer > 0) {
+                const envelope = Math.sin((activeQuakeTimer / 150) * Math.PI);
+                noise += (Math.random() - 0.5) * activeQuakeEnergy * envelope * 2.2;
+                activeQuakeTimer--;
+                if (activeQuakeTimer === 0) {
+                    const statusEl = document.getElementById('seisStatus');
+                    statusEl.textContent = 'BACKGROUND NOISE';
+                    statusEl.style.color = '#4ADE80';
+                }
+            }
+
+            seismoSamples.push(noise);
+            const maxSamples = 320;
+            if (seismoSamples.length > maxSamples) seismoSamples.shift();
+
+            // Draw grid
+            seismoCtx.clearRect(0, 0, w, h);
+            seismoCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            seismoCtx.lineWidth = 1;
+            const gridStep = 36;
+            for (let x = 0; x < w; x += gridStep) {
+                seismoCtx.beginPath();
+                seismoCtx.moveTo(x, 0);
+                seismoCtx.lineTo(x, h);
+                seismoCtx.stroke();
+            }
+            for (let y = 0; y < h; y += gridStep) {
+                seismoCtx.beginPath();
+                seismoCtx.moveTo(0, y);
+                seismoCtx.lineTo(w, y);
+                seismoCtx.stroke();
+            }
+
+            // Center baseline
+            seismoCtx.strokeStyle = 'rgba(220, 233, 248, 0.25)';
+            seismoCtx.beginPath();
+            seismoCtx.moveTo(0, h / 2);
+            seismoCtx.lineTo(w, h / 2);
+            seismoCtx.stroke();
+
+            // Waveform trace
+            seismoCtx.strokeStyle = activeQuakeTimer > 0 ? '#E9B968' : '#93C5FD';
+            seismoCtx.lineWidth = 2;
+            seismoCtx.beginPath();
+            const step = w / (maxSamples - 1);
+            for (let i = 0; i < seismoSamples.length; i++) {
+                const x = i * step;
+                const y = h / 2 + Math.max(-h * 0.44, Math.min(h * 0.44, seismoSamples[i]));
+                if (i === 0) seismoCtx.moveTo(x, y);
+                else seismoCtx.lineTo(x, y);
+            }
+            seismoCtx.stroke();
+        }
+    }
+    requestAnimationFrame(renderSeismograph);
+}
+
+window.addEventListener('resize', () => {
+    resizeWaveSimCanvas();
+    resizeSeismoCanvas();
+});
+
+window.onload = function () {
+    showPage(0, true);
+    resizeWaveSimCanvas();
+    resizeSeismoCanvas();
+    renderWaveSim();
+    renderSeismograph();
+};
+</script>
+</body>
+</html>
